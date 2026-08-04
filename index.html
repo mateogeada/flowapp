@@ -150,8 +150,9 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
 .client-config-info{flex:1;min-width:0}
 .client-config-name{font-size:14px;font-weight:700}
 .client-config-count{font-size:11px;color:var(--text3);margin-top:2px}
-.client-photo-btn{background:var(--s3);border:1px solid var(--border2);border-radius:var(--rs);padding:6px 12px;color:var(--text2);cursor:pointer;font-size:12px;font-weight:600;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;transition:all .15s;white-space:nowrap}
+.client-photo-btn{background:var(--s3);border:1px solid var(--border2);border-radius:var(--rs);padding:6px 10px;color:var(--text2);cursor:pointer;font-size:11px;font-weight:600;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;transition:all .15s;white-space:nowrap}
 .client-photo-btn:hover{color:var(--lime);border-color:var(--lime-border)}
+.client-photo-btn:active{background:var(--s4)}
 
 /* FORMS */
 .form-group{margin-bottom:12px}
@@ -1020,28 +1021,71 @@ function renderConfig(){
   const ratesEl=document.getElementById('rates-summary');
   if(ratesEl){
     const entries=Object.entries(state.rates||{}).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
-    if(entries.length===0){ratesEl.textContent='Sin TC mensuales guardados aún.';return;}
-    ratesEl.innerHTML='<b style="color:var(--text2)">TC por mes guardados:</b><br>'+entries.map(([ym,r])=>`<span style="color:var(--text)">${ymLabel(ym)}</span>: <span class="mono" style="color:var(--lime)">$${r}</span>`).join('<br>');
+    if(entries.length===0){ratesEl.textContent='Sin TC mensuales guardados aún.';}
+    else{ratesEl.innerHTML='<b style="color:var(--text2)">TC por mes guardados:</b><br>'+entries.map(([ym,r])=>`<span style="color:var(--text)">${ymLabel(ym)}</span>: <span class="mono" style="color:var(--lime)">$${r}</span>`).join('<br>');}
   }
 
   // CLIENTES EN CONFIG
   const clients=[...new Set(state.incomes.map(i=>i.client).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
   const clEl=document.getElementById('clients-config-list');
   if(clients.length===0){
-    clEl.innerHTML='<div style="font-size:12px;color:var(--text3)">Todavía no tenés clientes cargados.</div>';
+    clEl.innerHTML='<div style="font-size:12px;color:var(--text3)">Todavía no tenés clientes cargados.<br><span style="color:var(--text3);font-size:11px">Los clientes aparecen acá cuando agregás ingresos en la pestaña Mes.</span></div>';
   }else{
     clEl.innerHTML=clients.map(name=>{
       const count=state.incomes.filter(i=>i.client===name).length;
-      return `<div class="client-config-row">
-        ${clientAvatarHTML(name,'md')}
-        <div class="client-config-info">
-          <div class="client-config-name">${escH(name)}</div>
-          <div class="client-config-count">${count} proyecto${count!==1?'s':''}</div>
+      const safeId='cl_'+btoa(encodeURIComponent(name)).replace(/[^a-zA-Z0-9]/g,'');
+      return `<div class="client-config-row" id="row_${safeId}">
+        <div onclick="triggerClientPhoto('${escH(name)}')" style="cursor:pointer;flex-shrink:0;position:relative">
+          ${clientAvatarHTML(name,'md')}
+          <div style="position:absolute;bottom:-2px;right:-2px;background:var(--lime);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#080808;font-weight:800">✎</div>
         </div>
-        <button class="client-photo-btn" onclick="triggerClientPhoto('${escH(name)}')">${state.clientPhotos&&state.clientPhotos[name]?'✎ Cambiar foto':'+ Foto'}</button>
+        <div class="client-config-info">
+          <div id="view_${safeId}">
+            <div class="client-config-name">${escH(name)}</div>
+            <div class="client-config-count">${count} proyecto${count!==1?'s':''}</div>
+          </div>
+          <div id="edit_${safeId}" style="display:none">
+            <input class="form-input" id="input_${safeId}" value="${escH(name)}" style="padding:6px 10px;font-size:13px" onkeydown="if(event.key==='Enter')saveClientName('${escH(name)}','${safeId}')">
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="client-photo-btn" id="editbtn_${safeId}" onclick="toggleClientEdit('${escH(name)}','${safeId}')">✎ Nombre</button>
+        </div>
       </div>`;
     }).join('');
   }
+}
+
+function toggleClientEdit(name, safeId){
+  const viewEl=document.getElementById('view_'+safeId);
+  const editEl=document.getElementById('edit_'+safeId);
+  const btn=document.getElementById('editbtn_'+safeId);
+  if(editEl.style.display==='none'){
+    viewEl.style.display='none';
+    editEl.style.display='block';
+    document.getElementById('input_'+safeId).focus();
+    btn.textContent='✓ Guardar';
+    btn.onclick=()=>saveClientName(name,safeId);
+  }else{
+    saveClientName(name,safeId);
+  }
+}
+
+function saveClientName(oldName, safeId){
+  const inputEl=document.getElementById('input_'+safeId);
+  if(!inputEl)return;
+  const newName=inputEl.value.trim();
+  if(!newName){alert('El nombre no puede estar vacío.');return;}
+  if(newName===oldName){renderConfig();return;}
+  // Rename in all incomes
+  state.incomes=state.incomes.map(i=>i.client===oldName?{...i,client:newName}:i);
+  // Rename photo key
+  if(state.clientPhotos&&state.clientPhotos[oldName]){
+    state.clientPhotos[newName]=state.clientPhotos[oldName];
+    delete state.clientPhotos[oldName];
+  }
+  save();
+  renderAll();
 }
 
 // ── PHOTOS ────────────────────────────────────────────────
