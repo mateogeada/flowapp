@@ -104,7 +104,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
 .month-nav-label{font-size:15px;font-weight:700;letter-spacing:-.3px}
 
 /* WALLET CARDS */
-.wallet-card{position:relative;background:var(--s2);border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;overflow:hidden;display:flex;align-items:center;gap:14px}
+.wallet-card{position:relative;background:var(--s2);border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;overflow:visible;display:flex;align-items:center;gap:14px}
 .wallet-card:active{border-color:var(--lime-border)}
 .wallet-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--s4);border:1px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}
 .wallet-logo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
@@ -927,15 +927,20 @@ function renderWallets(){
   document.getElementById('savings-sub').textContent=usdWallets.length+' wallet'+(usdWallets.length!==1?'s':'')+' en USD';
   if(usdWallets.length===0){el.innerHTML='<div class="empty">No hay wallets en USD. Tocá + para agregar.</div>';return;}
   el.innerHTML=usdWallets.map(w=>`
-    <div class="wallet-card" onclick="openWalletPanel('${w.id}')">
-      ${walletLogoHTML(w.id)}
+    <div class="wallet-card" onclick="openWalletEditor('${w.id}')">
+      <div onclick="event.stopPropagation();triggerWalletPhoto('${w.id}')" title="Cambiar logo" style="position:relative;flex-shrink:0;cursor:pointer">
+        ${walletLogoHTML(w.id)}
+        <div style="position:absolute;bottom:-3px;right:-3px;background:var(--lime);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:9px;color:#080808;font-weight:800;pointer-events:none">📷</div>
+      </div>
       <div class="wallet-info">
         <div class="wallet-name">${escH(w.name)}</div>
         <div class="wallet-currency-badge">${w.currency}${getWalletCommission(w.name)>0?' · -'+(getWalletCommission(w.name)*100)+'% com.':''}</div>
         <div class="wallet-balance">${fmtAmt(w.balance,w.currency)}</div>
       </div>
-      <button class="wallet-edit-photo" onclick="event.stopPropagation();triggerWalletPhoto('${w.id}')" title="Cambiar logo">✎</button>
-      <button class="wallet-dots" onclick="event.stopPropagation();walletMenu('${w.id}',this)" aria-label="Opciones">•••</button>
+      <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+        <button onclick="event.stopPropagation();openWalletPanel('${w.id}')" style="background:var(--s3);border:1px solid var(--border2);border-radius:var(--rs);padding:5px 10px;font-size:11px;font-weight:600;color:var(--text2);cursor:pointer;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;white-space:nowrap">Ver mov.</button>
+        <button class="wallet-dots" style="position:static" onclick="event.stopPropagation();walletMenu('${w.id}',this)" aria-label="Opciones">•••</button>
+      </div>
     </div>`).join('');
 }
 
@@ -1029,62 +1034,102 @@ function renderConfig(){
   const clients=[...new Set(state.incomes.map(i=>i.client).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));
   const clEl=document.getElementById('clients-config-list');
   if(clients.length===0){
-    clEl.innerHTML='<div style="font-size:12px;color:var(--text3)">Todavía no tenés clientes cargados.<br><span style="color:var(--text3);font-size:11px">Los clientes aparecen acá cuando agregás ingresos en la pestaña Mes.</span></div>';
+    clEl.innerHTML='<div style="font-size:12px;color:var(--text3)">Todavía no tenés clientes cargados.<br><span style="font-size:11px">Los clientes aparecen acá cuando agregás ingresos en la pestaña Mes.</span></div>';
   }else{
     clEl.innerHTML=clients.map(name=>{
       const count=state.incomes.filter(i=>i.client===name).length;
-      const safeId='cl_'+btoa(encodeURIComponent(name)).replace(/[^a-zA-Z0-9]/g,'');
-      return `<div class="client-config-row" id="row_${safeId}">
-        <div onclick="triggerClientPhoto('${escH(name)}')" style="cursor:pointer;flex-shrink:0;position:relative">
+      const sid=clientSafeId(name);
+      return `<div class="client-config-row" id="crow_${sid}" onclick="openClientEditor('${escH(name)}')" style="cursor:pointer">
+        <div style="position:relative;flex-shrink:0">
           ${clientAvatarHTML(name,'md')}
-          <div style="position:absolute;bottom:-2px;right:-2px;background:var(--lime);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#080808;font-weight:800">✎</div>
+          <div style="position:absolute;bottom:-2px;right:-2px;background:var(--s3);border:1px solid var(--border2);border-radius:50%;width:15px;height:15px;display:flex;align-items:center;justify-content:center;font-size:8px;color:var(--text2);pointer-events:none">✎</div>
         </div>
         <div class="client-config-info">
-          <div id="view_${safeId}">
-            <div class="client-config-name">${escH(name)}</div>
-            <div class="client-config-count">${count} proyecto${count!==1?'s':''}</div>
-          </div>
-          <div id="edit_${safeId}" style="display:none">
-            <input class="form-input" id="input_${safeId}" value="${escH(name)}" style="padding:6px 10px;font-size:13px" onkeydown="if(event.key==='Enter')saveClientName('${escH(name)}','${safeId}')">
-          </div>
+          <div class="client-config-name">${escH(name)}</div>
+          <div class="client-config-count">${count} proyecto${count!==1?'s':''}</div>
         </div>
-        <div style="display:flex;gap:6px;flex-shrink:0">
-          <button class="client-photo-btn" id="editbtn_${safeId}" onclick="toggleClientEdit('${escH(name)}','${safeId}')">✎ Nombre</button>
-        </div>
+        <span style="font-size:18px;color:var(--border2)">›</span>
       </div>`;
     }).join('');
   }
 }
 
-function toggleClientEdit(name, safeId){
-  const viewEl=document.getElementById('view_'+safeId);
-  const editEl=document.getElementById('edit_'+safeId);
-  const btn=document.getElementById('editbtn_'+safeId);
-  if(editEl.style.display==='none'){
-    viewEl.style.display='none';
-    editEl.style.display='block';
-    document.getElementById('input_'+safeId).focus();
-    btn.textContent='✓ Guardar';
-    btn.onclick=()=>saveClientName(name,safeId);
-  }else{
-    saveClientName(name,safeId);
+function clientSafeId(name){
+  return 'cl_'+name.replace(/[^a-zA-Z0-9]/g,'_');
+}
+
+function openClientEditor(name){
+  // build modal overlay
+  const existing=document.getElementById('client-editor-overlay');
+  if(existing)existing.remove();
+  const photo=state.clientPhotos&&state.clientPhotos[name];
+  const overlay=document.createElement('div');
+  overlay.id='client-editor-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:flex-end';
+  overlay.onclick=e=>{if(e.target===overlay)closeClientEditor();};
+  overlay.innerHTML=`
+    <div style="background:var(--s1);border-radius:var(--rl) var(--rl) 0 0;border:1px solid var(--border2);border-bottom:none;width:100%;padding:0 0 env(safe-area-inset-bottom)">
+      <div style="width:36px;height:4px;background:var(--border2);border-radius:99px;margin:12px auto 0"></div>
+      <div style="padding:16px 20px 4px;font-size:16px;font-weight:700;border-bottom:1px solid var(--border)">Editar cliente</div>
+      <div style="padding:20px">
+        <!-- foto grande, centrada, tappable -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:20px">
+          <div id="ce-avatar" onclick="triggerClientPhotoFromEditor('${escH(name)}')" style="width:72px;height:72px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:var(--text2);cursor:pointer;overflow:hidden;position:relative">
+            ${photo?`<img src="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<span>${clientInitials(name)}</span>`}
+            <div style="position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s" class="ce-photo-hover">
+              <span style="font-size:20px">📷</span>
+            </div>
+          </div>
+          <span style="font-size:11px;color:var(--text3)">Tocá para cambiar la foto</span>
+        </div>
+        <!-- nombre -->
+        <div style="margin-bottom:16px">
+          <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px">Nombre</label>
+          <input id="ce-name-input" class="form-input" value="${escH(name)}" placeholder="Nombre del cliente" onkeydown="if(event.key==='Enter')saveClientEditor('${escH(name)}')">
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="closeClientEditor()" style="flex:1">Cancelar</button>
+          <button class="btn btn-lime" onclick="saveClientEditor('${escH(name)}')" style="flex:2">Guardar</button>
+        </div>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  // store original name for photo targeting
+  overlay.dataset.originalName=name;
+  setTimeout(()=>{const inp=document.getElementById('ce-name-input');if(inp)inp.focus();},100);
+  // hover effect on avatar
+  const av=document.getElementById('ce-avatar');
+  if(av){
+    const ov=av.querySelector('.ce-photo-hover');
+    av.addEventListener('mouseenter',()=>{if(ov)ov.style.opacity='1';});
+    av.addEventListener('mouseleave',()=>{if(ov)ov.style.opacity='0';});
   }
 }
 
-function saveClientName(oldName, safeId){
-  const inputEl=document.getElementById('input_'+safeId);
-  if(!inputEl)return;
-  const newName=inputEl.value.trim();
+function closeClientEditor(){
+  const el=document.getElementById('client-editor-overlay');
+  if(el)el.remove();
+}
+
+function triggerClientPhotoFromEditor(name){
+  _photoTarget={type:'client',name,fromEditor:true};
+  document.getElementById('photo-file-input').click();
+}
+
+function saveClientEditor(oldName){
+  const inp=document.getElementById('ce-name-input');
+  if(!inp)return;
+  const newName=inp.value.trim();
   if(!newName){alert('El nombre no puede estar vacío.');return;}
-  if(newName===oldName){renderConfig();return;}
-  // Rename in all incomes
-  state.incomes=state.incomes.map(i=>i.client===oldName?{...i,client:newName}:i);
-  // Rename photo key
-  if(state.clientPhotos&&state.clientPhotos[oldName]){
-    state.clientPhotos[newName]=state.clientPhotos[oldName];
-    delete state.clientPhotos[oldName];
+  if(newName!==oldName){
+    state.incomes=state.incomes.map(i=>i.client===oldName?{...i,client:newName}:i);
+    if(state.clientPhotos&&state.clientPhotos[oldName]){
+      state.clientPhotos[newName]=state.clientPhotos[oldName];
+      delete state.clientPhotos[oldName];
+    }
   }
   save();
+  closeClientEditor();
   renderAll();
 }
 
@@ -1092,7 +1137,7 @@ function saveClientName(oldName, safeId){
 let _photoTarget = null; // {type:'client',name} or {type:'wallet',id}
 
 function triggerClientPhoto(name){
-  _photoTarget={type:'client',name};
+  _photoTarget={type:'client',name,fromEditor:true};
   document.getElementById('photo-file-input').click();
 }
 
@@ -1104,18 +1149,38 @@ function triggerWalletPhoto(id){
 function handlePhotoUpload(e){
   const file=e.target.files[0];
   if(!file||!_photoTarget)return;
+  const target=_photoTarget;
   const reader=new FileReader();
   reader.onload=ev=>{
     const b64=ev.target.result;
-    if(_photoTarget.type==='client'){
+    if(target.type==='client'){
       if(!state.clientPhotos)state.clientPhotos={};
-      state.clientPhotos[_photoTarget.name]=b64;
-    }else if(_photoTarget.type==='wallet'){
+      state.clientPhotos[target.name]=b64;
+      saveLocal();
+      // if editor is open, update avatar live without closing
+      if(target.fromEditor){
+        const av=document.getElementById('ce-avatar');
+        if(av){
+          av.innerHTML=`<img src="${b64}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+            <div style="position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s" class="ce-photo-hover"><span style="font-size:20px">📷</span></div>`;
+          av.addEventListener('mouseenter',()=>{const ov=av.querySelector('.ce-photo-hover');if(ov)ov.style.opacity='1';});
+          av.addEventListener('mouseleave',()=>{const ov=av.querySelector('.ce-photo-hover');if(ov)ov.style.opacity='0';});
+        }
+        // also re-render config list in background so it reflects new photo
+        renderConfig();
+      }else{
+        renderAll();
+      }
+    }else if(target.type==='wallet'){
       if(!state.walletPhotos)state.walletPhotos={};
-      state.walletPhotos[_photoTarget.id]=b64;
+      state.walletPhotos[target.id]=b64;
+      saveLocal();
+      if(target.fromEditor){
+        const logoEl=document.getElementById('we-logo');
+        if(logoEl)logoEl.innerHTML=`<img src="${b64}" style="width:100%;height:100%;object-fit:cover;border-radius:14px"><div style="position:absolute;inset:0;border-radius:14px;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:20px">📷</div>`;
+      }
+      renderWallets();
     }
-    saveLocal();
-    renderAll();
   };
   reader.readAsDataURL(file);
   e.target.value='';
@@ -1223,6 +1288,73 @@ function openWalletPanel(id){
 }
 function closePanel(){document.getElementById('wallet-panel').classList.remove('open');state.currentWalletId=null;}
 function editCurrentWallet(){closePanel();setTimeout(()=>openWalletSheet(state.currentWalletId||null),300);}
+
+function openWalletEditor(id){
+  const w=state.wallets.find(x=>x.id===id);if(!w)return;
+  state.currentWalletId=id;
+  const existing=document.getElementById('wallet-editor-overlay');if(existing)existing.remove();
+  const photo=state.walletPhotos&&state.walletPhotos[id];
+  const overlay=document.createElement('div');
+  overlay.id='wallet-editor-overlay';
+  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:500;display:flex;align-items:flex-end';
+  overlay.onclick=e=>{if(e.target===overlay)closeWalletEditor();};
+  overlay.innerHTML=`
+    <div style="background:var(--s1);border-radius:var(--rl) var(--rl) 0 0;border:1px solid var(--border2);border-bottom:none;width:100%;padding:0 0 env(safe-area-inset-bottom)">
+      <div style="width:36px;height:4px;background:var(--border2);border-radius:99px;margin:12px auto 0"></div>
+      <div style="padding:16px 20px 12px;font-size:16px;font-weight:700;border-bottom:1px solid var(--border)">Editar wallet</div>
+      <div style="padding:20px">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:20px">
+          <div id="we-logo" onclick="triggerWalletPhotoFromEditor('${id}')" style="width:72px;height:72px;border-radius:16px;background:var(--s3);border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--text2);cursor:pointer;overflow:hidden;position:relative">
+            ${photo?`<img src="${photo}" style="width:100%;height:100%;object-fit:cover;border-radius:14px">`:`<span>${w.name[0].toUpperCase()}</span>`}
+            <div style="position:absolute;inset:0;border-radius:14px;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:20px">📷</div>
+          </div>
+          <span style="font-size:11px;color:var(--text3)">Tocá para cambiar el logo</span>
+        </div>
+        <div style="margin-bottom:12px">
+          <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px">Nombre</label>
+          <input id="we-name" class="form-input" value="${escH(w.name)}" placeholder="Nombre de la wallet" onkeydown="if(event.key==='Enter')saveWalletEditor('${id}')">
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px">Saldo</label>
+            <input id="we-saldo" class="form-input mono" type="number" value="${w.balance}" inputmode="decimal">
+          </div>
+          <div>
+            <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.7px;display:block;margin-bottom:6px">Moneda</label>
+            <select id="we-moneda" class="form-input">
+              <option value="USD" ${w.currency==='USD'?'selected':''}>USD</option>
+              <option value="ARS" ${w.currency==='ARS'?'selected':''}>ARS</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="closeWalletEditor()" style="flex:1">Cancelar</button>
+          <button class="btn btn-lime" onclick="saveWalletEditor('${id}')" style="flex:2">Guardar</button>
+        </div>
+        <button onclick="closeWalletEditor();setTimeout(()=>openWalletPanel('${id}'),50)" style="margin-top:10px;width:100%;background:transparent;border:1px solid var(--border2);border-radius:var(--rs);padding:10px;font-size:12px;font-weight:600;color:var(--text2);cursor:pointer;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif">Ver movimientos →</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  setTimeout(()=>{const inp=document.getElementById('we-name');if(inp)inp.focus();},100);
+}
+
+function closeWalletEditor(){
+  const el=document.getElementById('wallet-editor-overlay');if(el)el.remove();
+}
+
+function triggerWalletPhotoFromEditor(id){
+  _photoTarget={type:'wallet',id,fromEditor:true};
+  document.getElementById('photo-file-input').click();
+}
+
+function saveWalletEditor(id){
+  const name=document.getElementById('we-name')?.value.trim();
+  const saldo=parseFloat(document.getElementById('we-saldo')?.value)||0;
+  const moneda=document.getElementById('we-moneda')?.value||'USD';
+  if(!name){alert('El nombre no puede estar vacío.');return;}
+  state.wallets=state.wallets.map(w=>w.id===id?{...w,name,balance:saldo,currency:moneda}:w);
+  save();closeWalletEditor();renderAll();
+}
 
 // ── SHEETS ────────────────────────────────────────────────
 function populateClientsList(){
