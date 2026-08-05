@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>Nari — finanzas personales</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -39,14 +42,14 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* PROFILE HEADER */
 .profile-header{display:flex;align-items:center;gap:14px;padding:8px 0 16px}
-.profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);flex-shrink:0;overflow:hidden;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:22px}
-.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.profile-avatar-badge{position:absolute;bottom:1px;right:1px;background:#4ade80;border-radius:50%;width:13px;height:13px;border:2px solid #080808;flex-shrink:0}
+.profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);flex-shrink:0;overflow:visible;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:22px}
+.profile-avatar img{width:52px;height:52px;object-fit:cover;border-radius:50%}
+.profile-avatar-badge{position:absolute;bottom:0px;right:0px;background:#4ade80;border-radius:50%;width:13px;height:13px;border:2px solid #080808;z-index:2;flex-shrink:0}
 .profile-greeting-name{font-size:18px;font-weight:800;letter-spacing:-.5px}
 .profile-greeting-sub{font-size:12px;color:var(--text3);margin-top:2px}
 
 /* CHART */
-.chart-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:16px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chart-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:16px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.06) 0%, transparent 70%)}
 .chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:14px}
 .chart-wrap{position:relative;width:100%}
 .chart-wrap canvas{width:100%!important}
@@ -56,9 +59,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .nav-icon{font-size:18px;line-height:1}
 
 /* CARDS */
-.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.06) 0%, transparent 70%)}
 .card+.card{margin-top:10px}
-.hero-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:20px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.hero-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:20px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.07) 0%, transparent 70%)}
 .hero-label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .hero-value{font-size:32px;font-weight:800;letter-spacing:-1.5px;color:var(--text)}
 .hero-value .currency{font-size:16px;font-weight:600;color:var(--text2);margin-left:2px}
@@ -70,7 +73,8 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* METRIC GRID */
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.metric-tile{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:14px 14px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.metric-tile{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:14px 14px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.06) 0%, transparent 70%)}
+.metric-tile.ars{background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(96,165,250,0.08) 0%, transparent 70%)}
 .metric-tile-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
 .metric-tile-val{font-size:18px;font-weight:800;letter-spacing:-0.8px}
 .metric-tile-sub{font-size:11px;color:var(--text3);margin-top:3px}
@@ -96,6 +100,10 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .inc-card.dragging{opacity:.4;background:rgba(255,255,255,0.03)}
 .inc-card.drag-over{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime-border)}
 .inc-card{position:relative;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:14px 14px 14px 36px;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.inc-card.status-pendiente{background-image:radial-gradient(ellipse 90% 60% at 100% 100%, rgba(74,222,128,0.07) 0%, transparent 70%);border-color:rgba(74,222,128,0.12)}
+.inc-card.status-abonado{background-image:radial-gradient(ellipse 90% 60% at 100% 100%, rgba(80,80,80,0.12) 0%, transparent 70%)}
+.inc-card.cur-ars{background-image:radial-gradient(ellipse 90% 60% at 100% 100%, rgba(96,165,250,0.08) 0%, transparent 70%);border-color:rgba(96,165,250,0.12)}
+.inc-card.status-pendiente.cur-ars{background-image:radial-gradient(ellipse 90% 60% at 100% 100%, rgba(74,222,128,0.07) 0%, transparent 70%);border-color:rgba(74,222,128,0.12)}
 .inc-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .inc-client{font-size:15px;font-weight:700;letter-spacing:-.3px}
 .inc-project{font-size:12px;color:var(--text2);margin-top:1px}
@@ -135,7 +143,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .wallet-dots{position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:4px 6px;border-radius:6px}
 
 /* SAVINGS HERO */
-.savings-hero{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:24px 20px;margin-bottom:16px;text-align:center;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.savings-hero{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:24px 20px;margin-bottom:16px;text-align:center;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 70% 50% at 100% 100%, rgba(251,191,36,0.08) 0%, transparent 70%)}
 .savings-total-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text2)}
 .savings-total-val{font-size:42px;font-weight:800;letter-spacing:-2px;color:var(--lime);margin:6px 0 4px;line-height:1}
 .savings-total-sub{font-size:12px;color:var(--text3)}
@@ -149,7 +157,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .panel-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
 
 /* HISTORY */
-.history-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.history-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.06) 0%, transparent 70%)}
 .history-card:active{border-color:var(--lime-border)}
 .history-month{font-size:16px;font-weight:700;margin-bottom:10px}
 .history-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -158,7 +166,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .hstat-val{font-size:13px;font-weight:700}
 
 /* CONFIG */
-.config-block{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.config-block{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(251,191,36,0.05) 0%, transparent 70%)}
 .config-block-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:14px}
 
 /* CLIENTS CONFIG */
@@ -316,7 +324,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
           <div class="hero-sub" id="d-cobrado-sub">total facturado este mes</div>
           <div id="d-vs-badge" style="margin-top:6px"></div>
         </div>
-        <div class="hero-card" style="margin-top:-4px">
+        <div class="hero-card" style="margin-top:-4px;background-image:radial-gradient(ellipse 80% 60% at 100% 100%, rgba(96,165,250,0.09) 0%, transparent 70%)">
           <div class="hero-label">Facturado este mes</div>
           <div class="hero-value mono" id="d-cobrado-ars" style="color:var(--blue)">$0 <span class="currency" style="color:var(--text2)">ARS</span></div>
           <div class="hero-sub" id="d-cobrado-ars-sub">total facturado en pesos</div>
@@ -327,7 +335,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
             <div class="metric-tile-val mono" id="d-facturado" style="font-size:16px;color:var(--amber)">$0</div>
             <div class="metric-tile-sub" id="d-facturado-sub">facturado en USD</div>
           </div>
-          <div class="metric-tile">
+          <div class="metric-tile ars">
             <div class="metric-tile-label">Facturado ARS</div>
             <div class="metric-tile-val mono" id="d-facturado-ars" style="font-size:16px;color:var(--blue)">$0</div>
             <div class="metric-tile-sub" id="d-facturado-ars-sub">facturado en ARS</div>
@@ -1025,7 +1033,7 @@ function renderIncomes(){
   if(inc.length===0){el.innerHTML='<div class="empty">No hay ingresos en este mes.</div>';return;}
   el.innerHTML=inc.map(i=>{
     const wName=state.wallets.find(w=>w.id===i.walletId)?.name||'—';
-    return `<div class="inc-card" draggable="false" data-id="${i.id}">
+    return `<div class="inc-card status-${i.status}${i.currency==='ARS'?' cur-ars':''}" draggable="false" data-id="${i.id}">
       <div class="drag-handle" title="Mantené para mover">⠿</div>
       <div class="inc-card-top">
         <div style="display:flex;align-items:flex-start;gap:10px">
@@ -1092,14 +1100,22 @@ function renderHistory(){
           plugins:{
             legend:{display:false},
             tooltip:{
-              backgroundColor:'#1c1c1c',
-              borderColor:'#333',
+              backgroundColor:'rgba(20,20,20,0.95)',
+              borderColor:'rgba(255,255,255,0.1)',
               borderWidth:1,
-              titleColor:'#888',
+              titleColor:'#FBBF24',
+              titleFont:{weight:'700',size:13},
               bodyColor:'#f2f2f2',
-              bodyFont:{weight:'700',size:13},
-              padding:10,
-              callbacks:{label:ctx=>' $'+ctx.parsed.y.toLocaleString('es-AR')+' USD'}
+              bodyFont:{weight:'700',size:14},
+              padding:12,
+              callbacks:{
+                title:ctx=>{
+                  const ym=months[ctx[0].dataIndex];
+                  const[y,m]=ym.split('-');
+                  return MONTHS[+m-1]+' '+y;
+                },
+                label:ctx=>' $'+ctx.parsed.y.toLocaleString('es-AR')+' USD'
+              }
             }
           },
           scales:{
@@ -1860,7 +1876,13 @@ function enterApp(user){
   load();state.viewMonth=currentYM();renderAll();loadFromSupabase();
 }
 
-// ── INIT ──────────────────────────────────────────────────
+// ── SERVICE WORKER (force update on iOS PWA) ──────────────
+if('serviceWorker' in navigator){
+  // Unregister any old SW that might be caching
+  navigator.serviceWorker.getRegistrations().then(regs=>{
+    regs.forEach(r=>r.unregister());
+  });
+}
 (async()=>{
   const{data:{session}}=await supa.auth.getSession();
   if(session&&session.user){enterApp(session.user);}
