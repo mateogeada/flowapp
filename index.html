@@ -20,8 +20,16 @@
 --blue:#60a5fa;--blue-bg:rgba(96,165,250,0.09);
 --r:12px;--rs:8px;--rl:18px;--nav:60px;
 }
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;overflow:hidden}
-.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+html,body{height:100%;color:var(--text);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:14px;overflow:hidden}
+/* Gradient background */
+body{background:#080808}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 0%, rgba(251,191,36,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 85% 100%, rgba(96,165,250,0.05) 0%, transparent 60%),
+    #080808;
+}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh;position:relative;z-index:1}
 .content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
 .page{display:none;padding:0 16px;padding-top:0}
 .page.active{display:block}
@@ -32,7 +40,19 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
 .topbar-right{display:flex;align-items:center;gap:8px}
 .topbar-month{font-size:12px;font-weight:600;color:var(--text2);background:var(--s3);padding:5px 10px;border-radius:20px;letter-spacing:.3px}
 
-/* BOTTOM NAV */
+/* PROFILE HEADER */
+.profile-header{display:flex;align-items:center;gap:14px;padding:8px 0 16px}
+.profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);flex-shrink:0;overflow:hidden;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:22px}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-avatar-badge{position:absolute;bottom:0;right:0;background:var(--lime);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#080808;font-weight:800}
+.profile-greeting-name{font-size:18px;font-weight:800;letter-spacing:-.5px}
+.profile-greeting-sub{font-size:12px;color:var(--text3);margin-top:2px}
+
+/* CHART */
+.chart-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--rl);padding:16px;margin-bottom:12px;overflow:hidden}
+.chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:14px}
+.chart-wrap{position:relative;width:100%}
+.chart-wrap canvas{width:100%!important}
 .bottomnav{height:var(--nav);background:var(--s1);border-top:1px solid var(--border);display:flex;align-items:stretch;flex-shrink:0;padding-bottom:env(safe-area-inset-bottom)}
 .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;border:none;background:none;color:var(--text3);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:.3px;transition:color .2s;padding:6px 0}
 .nav-item.active{color:var(--lime)}
@@ -280,6 +300,19 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
     <!-- DASHBOARD -->
     <div class="page active" id="page-dashboard">
       <div style="padding-top:8px">
+
+        <!-- PROFILE HEADER -->
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-avatar-el" onclick="triggerProfilePhoto()">
+            <span id="profile-avatar-initials">M</span>
+            <div class="profile-avatar-badge">📷</div>
+          </div>
+          <div>
+            <div class="profile-greeting-name">Bienvenido, Mateo!</div>
+            <div class="profile-greeting-sub">¿Sumamos otro ingreso?</div>
+          </div>
+        </div>
+
         <div class="hero-card">
           <div class="hero-label">Facturado este mes</div>
           <div class="hero-value mono" id="d-cobrado" style="color:var(--amber)">$0 <span class="currency">USD</span></div>
@@ -350,7 +383,10 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
       <div style="padding-top:8px">
         <div class="savings-hero">
           <div class="savings-total-label">Ahorros totales</div>
-          <div class="savings-total-val mono" id="savings-total">$0</div>
+          <div style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 4px">
+            <div class="savings-total-val mono" id="savings-total">$0</div>
+            <div style="font-size:16px;font-weight:700;color:var(--text2)">USD</div>
+          </div>
           <div class="savings-total-sub" id="savings-sub">equivalente en USD</div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
@@ -399,7 +435,19 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
     <!-- HISTORIAL -->
     <div class="page" id="page-historial">
       <div style="padding-top:8px">
-        <div style="padding:16px 0 12px"><div style="font-size:22px;font-weight:800;letter-spacing:-1px">Historial</div><div style="font-size:12px;color:var(--text2);margin-top:2px">Todos los meses registrados</div></div>
+        <div style="padding:4px 0 12px"><div style="font-size:22px;font-weight:800;letter-spacing:-1px">Historial</div><div style="font-size:12px;color:var(--text2);margin-top:2px">Todos los meses registrados</div></div>
+
+        <!-- CHART -->
+        <div class="chart-card">
+          <div class="chart-title">📈 Facturación mensual (USD)</div>
+          <div class="chart-wrap" style="height:160px">
+            <canvas id="history-chart" height="160"></canvas>
+          </div>
+        </div>
+
+        <!-- TOTAL ANUAL -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px" id="annual-totals"></div>
+
         <div id="history-list"></div>
       </div>
     </div>
@@ -605,6 +653,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Helvet
 <!-- HIDDEN FILE INPUT for photos -->
 <input type="file" id="photo-file-input" accept="image/*" style="display:none" onchange="handlePhotoUpload(event)">
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // ── SUPABASE ──────────────────────────────────────────────
@@ -644,6 +693,7 @@ function load(){
   state.sheetsUrl   = S.get('fl_sheets_url') || '';
   state.clientPhotos= S.get('fl_client_photos') || {};
   state.walletPhotos= S.get('fl_wallet_photos') || {};
+  state.profilePhoto= S.get('fl_profile_photo') || null;
   state.viewMonth   = currentYM();
 }
 
@@ -657,6 +707,7 @@ function saveLocal(){
   S.set('fl_sheets_url', state.sheetsUrl || '');
   S.set('fl_client_photos', state.clientPhotos || {});
   S.set('fl_wallet_photos', state.walletPhotos || {});
+  S.set('fl_profile_photo', state.profilePhoto || null);
 }
 
 function save(){ saveLocal(); if(currentUser) saveToSupabase(); autoSync(); }
@@ -796,6 +847,7 @@ function updateTopbar(){
 }
 
 function renderDash(){
+  renderProfileAvatar();
   const cm=currentYM(),pm=prevYM(cm);
   const cur=calcMonth(cm),prev=calcMonth(pm);
 
@@ -998,11 +1050,109 @@ function renderIncomes(){
   initDragSort(el);
 }
 
+let _historyChart = null;
+
 function renderHistory(){
   const el=document.getElementById('history-list');
-  const months=[...new Set(state.incomes.map(i=>incYM(i)))].sort().reverse();
-  if(months.length===0){el.innerHTML='<div class="empty">No hay historial disponible.</div>';return;}
-  el.innerHTML=months.map(ym=>{
+  const months=[...new Set(state.incomes.map(i=>incYM(i)))].sort();
+  const monthsDesc=[...months].reverse();
+
+  // ── CHART ──
+  const chartCanvas=document.getElementById('history-chart');
+  if(chartCanvas){
+    const labels=months.map(ym=>{const[y,m]=ym.split('-');return MONTHS[+m-1].slice(0,3)+' '+y.slice(2);});
+    const values=months.map(ym=>Math.round(calcMonth(ym).facturado));
+    const maxVal=Math.max(...values,1);
+    if(_historyChart){_historyChart.destroy();_historyChart=null;}
+    if(months.length>0){
+      const grad=chartCanvas.getContext('2d').createLinearGradient(0,0,0,160);
+      grad.addColorStop(0,'rgba(251,191,36,0.35)');
+      grad.addColorStop(1,'rgba(251,191,36,0)');
+      _historyChart=new Chart(chartCanvas,{
+        type:'line',
+        data:{
+          labels,
+          datasets:[{
+            data:values,
+            borderColor:'#FBBF24',
+            borderWidth:2.5,
+            pointBackgroundColor:'#FBBF24',
+            pointBorderColor:'#080808',
+            pointBorderWidth:2,
+            pointRadius:4,
+            pointHoverRadius:6,
+            fill:true,
+            backgroundColor:grad,
+            tension:0.35
+          }]
+        },
+        options:{
+          responsive:true,
+          maintainAspectRatio:false,
+          interaction:{mode:'index',intersect:false},
+          plugins:{
+            legend:{display:false},
+            tooltip:{
+              backgroundColor:'#1c1c1c',
+              borderColor:'#2a2a2a',
+              borderWidth:1,
+              titleColor:'#888',
+              bodyColor:'#f2f2f2',
+              bodyFont:{weight:'700',size:13},
+              padding:10,
+              callbacks:{label:ctx=>' $'+ctx.parsed.y.toLocaleString('es-AR')+' USD'}
+            }
+          },
+          scales:{
+            x:{
+              grid:{color:'rgba(255,255,255,0.04)'},
+              ticks:{color:'#555',font:{size:10},maxRotation:0}
+            },
+            y:{
+              grid:{color:'rgba(255,255,255,0.04)'},
+              ticks:{color:'#555',font:{size:10},callback:v=>'$'+Math.round(v/1000)+'k'},
+              beginAtZero:true
+            }
+          }
+        }
+      });
+    }else{
+      const ctx=chartCanvas.getContext('2d');
+      ctx.fillStyle='#555';ctx.font='13px Helvetica Neue';ctx.textAlign='center';
+      ctx.fillText('Sin datos todavía',chartCanvas.offsetWidth/2,80);
+    }
+  }
+
+  // ── TOTAL ANUAL ──
+  const anualEl=document.getElementById('annual-totals');
+  if(anualEl){
+    const thisYear=new Date().getFullYear().toString();
+    const yearMonths=months.filter(ym=>ym.startsWith(thisYear));
+    if(yearMonths.length>0){
+      const totalUSD=yearMonths.reduce((s,ym)=>s+calcMonth(ym).facturado,0);
+      const totalARS=yearMonths.reduce((s,ym)=>{
+        const d=calcMonth(ym);const r=rateForYM(ym);
+        return s+d.facturadoUSD*r+d.facturadoARS;
+      },0);
+      anualEl.innerHTML=`
+        <div style="background:var(--s2);border:1px solid var(--lime-border);border-radius:var(--r);padding:14px">
+          <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Total ${thisYear} USD</div>
+          <div style="font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--lime)">${fmtAmt(Math.round(totalUSD),'')}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:3px">${yearMonths.length} mes${yearMonths.length!==1?'es':''}</div>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--blue-bg);border-radius:var(--r);padding:14px">
+          <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Total ${thisYear} ARS</div>
+          <div style="font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--blue)">${fmtAmt(Math.round(totalARS),'')}</div>
+          <div style="font-size:10px;color:var(--text3);margin-top:3px">TC promedio: $${Math.round(totalARS/Math.max(totalUSD,1)).toLocaleString('es-AR')}</div>
+        </div>`;
+    }else{
+      anualEl.innerHTML='';
+    }
+  }
+
+  // ── MONTHS LIST ──
+  if(monthsDesc.length===0){el.innerHTML='<div class="empty">No hay historial disponible.</div>';return;}
+  el.innerHTML=monthsDesc.map(ym=>{
     const d=calcMonth(ym);const r=rateForYM(ym);
     const totalARS=Math.round(d.facturadoUSD*r+d.facturadoARS);
     return `<div class="history-card" onclick="goToMonth('${ym}')">
@@ -1134,7 +1284,22 @@ function saveClientEditor(oldName){
 }
 
 // ── PHOTOS ────────────────────────────────────────────────
-let _photoTarget = null; // {type:'client',name} or {type:'wallet',id}
+let _photoTarget = null;
+
+function renderProfileAvatar(){
+  const el=document.getElementById('profile-avatar-el');
+  if(!el)return;
+  if(state.profilePhoto){
+    el.innerHTML=`<img src="${state.profilePhoto}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><div class="profile-avatar-badge">📷</div>`;
+  }else{
+    el.innerHTML=`<span id="profile-avatar-initials">M</span><div class="profile-avatar-badge">📷</div>`;
+  }
+}
+
+function triggerProfilePhoto(){
+  _photoTarget={type:'profile'};
+  document.getElementById('photo-file-input').click();
+}
 
 function triggerClientPhoto(name){
   _photoTarget={type:'client',name,fromEditor:true};
@@ -1153,7 +1318,11 @@ function handlePhotoUpload(e){
   const reader=new FileReader();
   reader.onload=ev=>{
     const b64=ev.target.result;
-    if(target.type==='client'){
+    if(target.type==='profile'){
+      state.profilePhoto=b64;
+      saveLocal();
+      renderProfileAvatar();
+    }else if(target.type==='client'){
       if(!state.clientPhotos)state.clientPhotos={};
       state.clientPhotos[target.name]=b64;
       saveLocal();
@@ -1613,7 +1782,7 @@ async function syncFromSheets(){
 
 function clearAll(){
   if(!confirm('¿Borrar TODOS los datos?'))return;
-  state={incomes:[],wallets:[],rate:1050,rates:{},goal:0,filter:'todos',viewMonth:currentYM(),currentPage:'dashboard',currentWalletId:null,sheetsUrl:'',clientPhotos:{},walletPhotos:{}};
+  state={incomes:[],wallets:[],rate:1050,rates:{},goal:0,filter:'todos',viewMonth:currentYM(),currentPage:'dashboard',currentWalletId:null,sheetsUrl:'',clientPhotos:{},walletPhotos:{},profilePhoto:null};
   save();showPage('dashboard');
 }
 
