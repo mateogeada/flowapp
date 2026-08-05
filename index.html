@@ -32,7 +32,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .page.active{display:block}
 
 /* TOP BAR */
-.topbar{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:var(--bg)}
+.topbar{padding:16px 16px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:transparent}
 .topbar-logo{font-size:20px;font-weight:800;letter-spacing:-1px}
 .topbar-right{display:flex;align-items:center;gap:8px}
 .topbar-month{font-size:12px;font-weight:600;color:var(--text2);background:var(--s3);padding:5px 10px;border-radius:20px;letter-spacing:.3px}
@@ -41,12 +41,12 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .profile-header{display:flex;align-items:center;gap:14px;padding:8px 0 16px}
 .profile-avatar{width:52px;height:52px;border-radius:50%;background:var(--s3);border:2px solid var(--border2);flex-shrink:0;overflow:hidden;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;font-size:22px}
 .profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.profile-avatar-badge{position:absolute;bottom:0;right:0;background:var(--lime);border-radius:50%;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#080808;font-weight:800}
+.profile-avatar-badge{position:absolute;bottom:1px;right:1px;background:#4ade80;border-radius:50%;width:13px;height:13px;border:2px solid #080808;flex-shrink:0}
 .profile-greeting-name{font-size:18px;font-weight:800;letter-spacing:-.5px}
 .profile-greeting-sub{font-size:12px;color:var(--text3);margin-top:2px}
 
 /* CHART */
-.chart-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--rl);padding:16px;margin-bottom:12px;overflow:hidden}
+.chart-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:16px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .chart-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text2);margin-bottom:14px}
 .chart-wrap{position:relative;width:100%}
 .chart-wrap canvas{width:100%!important}
@@ -56,9 +56,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .nav-icon{font-size:18px;line-height:1}
 
 /* CARDS */
-.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .card+.card{margin-top:10px}
-.hero-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--rl);padding:20px;margin-bottom:12px;overflow:hidden}
+.hero-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:20px;margin-bottom:12px;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .hero-label{font-size:11px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
 .hero-value{font-size:32px;font-weight:800;letter-spacing:-1.5px;color:var(--text)}
 .hero-value .currency{font-size:16px;font-weight:600;color:var(--text2);margin-left:2px}
@@ -70,7 +70,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 
 /* METRIC GRID */
 .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.metric-tile{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 14px 12px}
+.metric-tile{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:14px 14px 12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .metric-tile-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
 .metric-tile-val{font-size:18px;font-weight:800;letter-spacing:-0.8px}
 .metric-tile-sub{font-size:11px;color:var(--text3);margin-top:3px}
@@ -93,9 +93,9 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .inc-list{display:flex;flex-direction:column;gap:8px}
 .drag-handle{position:absolute;left:0;top:0;bottom:0;width:32px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:16px;cursor:grab;touch-action:none;user-select:none;border-radius:var(--r) 0 0 var(--r)}
 .drag-handle:active{cursor:grabbing;color:var(--lime)}
-.inc-card.dragging{opacity:.4;background:var(--s1)}
+.inc-card.dragging{opacity:.4;background:rgba(255,255,255,0.03)}
 .inc-card.drag-over{border-color:var(--lime);box-shadow:0 0 0 2px var(--lime-border)}
-.inc-card{position:relative;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:14px 14px 14px 36px;overflow:hidden}
+.inc-card{position:relative;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:14px 14px 14px 36px;overflow:hidden;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .inc-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .inc-client{font-size:15px;font-weight:700;letter-spacing:-.3px}
 .inc-project{font-size:12px;color:var(--text2);margin-top:1px}
@@ -121,7 +121,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .month-nav-label{font-size:15px;font-weight:700;letter-spacing:-.3px}
 
 /* WALLET CARDS */
-.wallet-card{position:relative;background:var(--s2);border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;overflow:visible;display:flex;align-items:center;gap:14px}
+.wallet-card{position:relative;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:18px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;overflow:visible;display:flex;align-items:center;gap:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .wallet-card:active{border-color:var(--lime-border)}
 .wallet-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;background:var(--s4);border:1px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden}
 .wallet-logo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
@@ -135,7 +135,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .wallet-dots{position:absolute;top:10px;right:10px;background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:4px 6px;border-radius:6px}
 
 /* SAVINGS HERO */
-.savings-hero{background:var(--s1);border:1px solid var(--border);border-radius:var(--rl);padding:24px 20px;margin-bottom:16px;text-align:center;overflow:hidden}
+.savings-hero{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--rl);padding:24px 20px;margin-bottom:16px;text-align:center;overflow:hidden;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .savings-total-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.2px;color:var(--text2)}
 .savings-total-val{font-size:42px;font-weight:800;letter-spacing:-2px;color:var(--lime);margin:6px 0 4px;line-height:1}
 .savings-total-sub{font-size:12px;color:var(--text3)}
@@ -149,7 +149,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .panel-content{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
 
 /* HISTORY */
-.history-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s}
+.history-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:10px;cursor:pointer;transition:border-color .2s;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .history-card:active{border-color:var(--lime-border)}
 .history-month{font-size:16px;font-weight:700;margin-bottom:10px}
 .history-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -158,7 +158,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .hstat-val{font-size:13px;font-weight:700}
 
 /* CONFIG */
-.config-block{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.config-block{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:var(--r);padding:16px;margin-bottom:12px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .config-block-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-bottom:14px}
 
 /* CLIENTS CONFIG */
@@ -302,10 +302,10 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
         <div class="profile-header">
           <div class="profile-avatar" id="profile-avatar-el" onclick="triggerProfilePhoto()">
             <span id="profile-avatar-initials">M</span>
-            <div class="profile-avatar-badge">📷</div>
+            <div class="profile-avatar-badge"></div>
           </div>
           <div>
-            <div class="profile-greeting-name">Bienvenido, Mateo!</div>
+            <div class="profile-greeting-name">¡Bienvenido, Mate!</div>
             <div class="profile-greeting-sub">¿Sumamos otro ingreso?</div>
           </div>
         </div>
@@ -380,11 +380,11 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
       <div style="padding-top:8px">
         <div class="savings-hero">
           <div class="savings-total-label">Ahorros totales</div>
-          <div style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin:6px 0 4px">
+          <div style="display:flex;align-items:baseline;justify-content:center;gap:10px;margin:8px 0 4px">
             <div class="savings-total-val mono" id="savings-total">$0</div>
-            <div style="font-size:16px;font-weight:700;color:var(--text2)">USD</div>
+            <div class="savings-total-val mono" style="font-size:28px;letter-spacing:-1px">USD</div>
           </div>
-          <div class="savings-total-sub" id="savings-sub">equivalente en USD</div>
+          <div class="savings-total-sub" id="savings-sub">en wallets USD</div>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
           <span style="font-size:13px;font-weight:700;color:var(--text2)">Mis wallets</span>
@@ -877,14 +877,16 @@ function renderDash(){
   // META
   if(state.goal>0){
     const pct=Math.min(100,Math.round((cur.facturado/state.goal)*100));
-    document.getElementById('goal-bar').style.width=pct+'%';
+    const barEl=document.getElementById('goal-bar');
+    if(barEl){barEl.style.width='0%';requestAnimationFrame(()=>setTimeout(()=>{barEl.style.width=pct+'%';},80));}
     document.getElementById('goal-meta-label').textContent='Meta: '+fmtUSD(state.goal);
     document.getElementById('goal-cobrado-label').textContent=fmtUSD(Math.round(cur.facturado));
     document.getElementById('goal-pct-label').textContent=pct+'%';
     const falta=state.goal-cur.facturado;
     document.getElementById('goal-sub').textContent=pct+'% completado'+(falta>0?' · Faltan '+fmtUSD(Math.round(falta)):' · ¡Meta alcanzada!');
   }else{
-    document.getElementById('goal-bar').style.width='0%';
+    const barEl=document.getElementById('goal-bar');
+    if(barEl)barEl.style.width='0%';
     document.getElementById('goal-meta-label').textContent='Meta: no configurada';
     document.getElementById('goal-cobrado-label').textContent=fmtUSD(Math.round(cur.facturado));
     document.getElementById('goal-pct-label').textContent='—';
@@ -1057,7 +1059,7 @@ function renderHistory(){
   // ── CHART ──
   const chartCanvas=document.getElementById('history-chart');
   if(chartCanvas){
-    const labels=months.map(ym=>{const[y,m]=ym.split('-');return MONTHS[+m-1].slice(0,3)+' '+y.slice(2);});
+    const labels=months.map(ym=>{const[,m]=ym.split('-');return MONTHS[+m-1].slice(0,3);});
     const values=months.map(ym=>Math.round(calcMonth(ym).facturado));
     const maxVal=Math.max(...values,1);
     if(_historyChart){_historyChart.destroy();_historyChart=null;}
@@ -1091,7 +1093,7 @@ function renderHistory(){
             legend:{display:false},
             tooltip:{
               backgroundColor:'#1c1c1c',
-              borderColor:'#2a2a2a',
+              borderColor:'#333',
               borderWidth:1,
               titleColor:'#888',
               bodyColor:'#f2f2f2',
@@ -1107,8 +1109,14 @@ function renderHistory(){
             },
             y:{
               grid:{color:'rgba(255,255,255,0.04)'},
-              ticks:{color:'#555',font:{size:10},callback:v=>'$'+Math.round(v/1000)+'k'},
-              beginAtZero:true
+              min:0,
+              max:5000,
+              ticks:{
+                color:'#555',
+                font:{size:10},
+                stepSize:1000,
+                callback:v=>v===0?'':v/1000+'K'
+              }
             }
           }
         }
@@ -1287,9 +1295,9 @@ function renderProfileAvatar(){
   const el=document.getElementById('profile-avatar-el');
   if(!el)return;
   if(state.profilePhoto){
-    el.innerHTML=`<img src="${state.profilePhoto}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><div class="profile-avatar-badge">📷</div>`;
+    el.innerHTML=`<img src="${state.profilePhoto}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"><div class="profile-avatar-badge"></div>`;
   }else{
-    el.innerHTML=`<span id="profile-avatar-initials">M</span><div class="profile-avatar-badge">📷</div>`;
+    el.innerHTML=`<span id="profile-avatar-initials">M</span><div class="profile-avatar-badge"></div>`;
   }
 }
 
